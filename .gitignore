@@ -1,0 +1,24 @@
+# Ignore large data and cache files
+*.csv
+*.json
+*.jsonl
+*.xlsx
+*.pkl
+*.gz
+*.zip
+*.rar
+*.h5
+
+
+# Ignore data folders
+/data/
+/datasets/
+/checkpoints/
+/outputs/
+
+# Ignore Jupyter & Python cache
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
