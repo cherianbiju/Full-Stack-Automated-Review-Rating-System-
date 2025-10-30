@@ -1,13 +1,4 @@
-# Ignore large data and cache files
-*.csv
-*.json
-*.jsonl
-*.xlsx
-*.pkl
-*.gz
-*.zip
-*.rar
-*.h5
+
 
 
 # Ignore data folders
@@ -15,6 +6,7 @@
 /datasets/
 /checkpoints/
 /outputs/
+/junknotebooks/
 
 # Ignore Jupyter & Python cache
 .ipynb_checkpoints/
@@ -22,3 +14,25 @@ __pycache__/
 *.pyc
 *.pyo
 *.pyd
+
+# Ignore virtual environments
+env/
+venv/
+
+# Ignore data files
+*.csv
+*.json
+*.jsonl
+*.xlsx
+*.zip
+
+# Ignore system and IDE files
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+.idea/
+.vscode/
+
+# Ignore large model files
+*.h5
