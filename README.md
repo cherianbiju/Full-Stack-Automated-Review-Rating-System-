@@ -7,7 +7,7 @@ This project focuses on building an AI system to predict product review ratings 
 
 ## Project Workflow
 
-### Dataset Collection & Preparation
+### 1. Dataset Collection & Preparation
 ```
 Collect ≥500,000 reviews in CSV format.
 
@@ -16,7 +16,7 @@ Clean data: remove duplicates, missing entries, and irrelevant reviews.
 Train-test split: typically 70–30 or 80–20.
 ```
 
-### Exploratory Data Analysis (EDA)
+### 2. Exploratory Data Analysis (EDA)
 ```
 
 Rating distribution, review length statistics, temporal trends.
@@ -28,7 +28,7 @@ Product-wise review distribution, n-gram analysis, topic modeling.
 Visualizations: bar charts, heatmaps, word clouds, confusion matrices.
 ```
 
-### Model Development
+### 3. Model Development
 ```
 
 Machine Learning models: Naive Bayes, Logistic Regression, Random Forest, XGBoost, LightGBM, SVM.
@@ -42,7 +42,7 @@ Handle class imbalance using class weights or SMOTE.
 Hyperparameter tuning and cross-validation for optimal performance.
 ```
 
-### Model Evaluation
+### 4. Model Evaluation
 ```
 
 Metrics: Accuracy (≥70%), Precision, Recall, F1-Score, Weighted F1, Macro F1.
