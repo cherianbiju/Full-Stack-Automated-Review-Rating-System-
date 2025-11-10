@@ -36,3 +36,5 @@ __pycache__/
 
 # Ignore large model files
 *.h5
+
+models/glove.6B*
