@@ -1,8 +1,8 @@
-from .models import Review
-import random
-import json
+from django.views.decorators.csrf import csrf_exempt
 from django.http import JsonResponse
+import random, json
 
+@csrf_exempt
 def predict_review(request):
     if request.method != 'POST':
         return JsonResponse({'error': 'POST request required'}, status=400)
@@ -13,16 +13,8 @@ def predict_review(request):
         if not review:
             return JsonResponse({'error': 'No review provided'}, status=400)
 
-        # -------------------------------
-        # Fake prediction
+        # 🔹 Fake prediction
         rating = random.randint(1, 5)
-
-        # -------------------------------
-        # Save to DB
-        review_obj = Review.objects.create(
-            review_text=review,
-            predicted_rating=rating
-        )
 
         return JsonResponse({
             'review': review,
