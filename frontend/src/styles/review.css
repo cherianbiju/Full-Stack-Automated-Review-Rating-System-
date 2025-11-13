@@ -1,0 +1,50 @@
+/* src/styles/review.css */
+.review-card {
+  background-color: #ffffff;
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 680px;
+  margin: 0;
+  padding: 14px;
+  text-align: left;
+  box-shadow: 0 6px 18px rgba(19,25,33,0.06);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.review-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(19,25,33,0.09);
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.reviewer-name {
+  font-weight: 700;
+  color: #131921;
+}
+
+.stars {
+  display: flex;
+  gap: 4px;
+}
+
+.star {
+  color: #ddd;
+  font-size: 1.15rem;
+}
+
+.star.filled {
+  color: #ff9900; /* Amazon orange */
+}
+
+.review-text {
+  font-size: 0.98rem;
+  color: #333;
+  line-height: 1.45;
+}

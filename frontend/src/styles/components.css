@@ -1,0 +1,225 @@
+.home-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 110px 20px 40px; /* top padding to clear fixed header */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  color: #111;
+}
+
+.page-title {
+  text-align: left;
+  color: #131921;
+  font-size: 1.6rem;
+  margin: 0 0 18px 6px;
+  font-weight: 700;
+}
+
+.home-grid {
+  display: grid;
+  /* default: single flexible column; desktop will switch to fixed-left + flexible-right */
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.section-title {
+  margin: 0 0 12px 0;
+  color: #131921;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.reviews-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: stretch; /* let cards fill the column */
+}
+
+.tools-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.analyze-panel {
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 6px 18px rgba(19,25,33,0.06);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.upload-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.upload-form textarea {
+  min-height: 140px;
+  padding: 10px;
+  border: 1px solid #e6e6e6;
+  border-radius: 6px;
+  resize: vertical;
+  font-size: 0.95rem;
+}
+
+.submit-review-btn {
+  background-color: #ffd600; /* bright yellow */
+  color: #111; /* black text */
+  border: none;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(19,25,33,0.06);
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 120ms ease;
+}
+
+.submit-review-btn:hover { background-color: #ffdf33; transform: translateY(-3px); box-shadow: 0 10px 24px rgba(19,25,33,0.09); }
+
+.analyze-btn {
+  background-color: #ff9900;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(19,25,33,0.06);
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 120ms ease;
+}
+
+.analyze-btn:hover { background-color: #e68a00; transform: translateY(-3px); box-shadow: 0 12px 30px rgba(19,25,33,0.09); }
+
+.cancel-btn {
+  background: transparent;
+  color: #333;
+  border: 1px solid #e6e6e6;
+  border-radius: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.result-box {
+  margin-top: 14px;
+  border-radius: 6px;
+  padding: 12px;
+  background-color: #fff6e6;
+  border: 1px solid rgba(0,0,0,0.04);
+}
+
+@media (max-width: 880px) {
+  .home-grid {
+    grid-template-columns: 1fr;
+  }
+  .page-title { text-align: left; }
+}
+
+/* Modal styles */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 2000;
+}
+
+.modal {
+  width: 100%;
+  max-width: 720px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 18px;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(19,25,33,0.25);
+}
+
+.modal-title { margin: 0 0 8px 0; font-size: 1.05rem; color: #131921; }
+
+.modal-close {
+  position: absolute;
+  right: 12px;
+  top: 8px;
+  border: none;
+  background: transparent;
+  font-size: 1.4rem;
+  cursor: pointer;
+  color: #666;
+}
+
+.modal textarea { width: 100%; min-height: 160px; padding: 10px; border-radius: 6px; border: 1px solid #e6e6e6; }
+
+.modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; }
+
+/* Layout for rating + reviews */
+.rating-review-layout {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.rating-panel {
+  width: 300px;
+  padding: 14px;
+}
+
+.avg-rating {
+  text-align: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f1f1f1;
+  margin-bottom: 12px;
+}
+.avg-number { font-size: 48px; font-weight: 800; color: #131921; }
+.avg-out-of { font-size: 0.9rem; color: #666; margin-top: -4px; }
+.avg-stars { color: #ff9900; letter-spacing: 2px; margin-top: 6px; }
+
+.rating-distribution { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.bar-row { display: flex; align-items: center; gap: 8px; }
+.bar-label { width: 28px; font-size: 0.9rem; color: #333; }
+.bar-track { flex: 1; height: 10px; background: #f0f0f0; border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; background: #ff9900; border-radius: 999px; }
+.bar-pct { width: 40px; text-align: right; font-size: 0.85rem; color: #444; }
+
+.share-wrap { margin-top: 14px; text-align: center; }
+.share-btn {
+  background: #ffffff;
+  color: #111;
+  border: 1px solid #e6e6e6;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(19,25,33,0.04);
+}
+.share-btn.write-review { background: #fff; color: #111; border: 1px solid #111; }
+.share-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(19,25,33,0.07); }
+
+/* Fixed-left behavior for wide screens: pin the rating panel to the viewport left
+   and give the reviews column a left offset so content doesn't sit under it. */
+@media (min-width: 900px) {
+  /* make left column a fixed width and right column flexible */
+  .home-grid {
+    grid-template-columns: 320px 1fr;
+  }
+
+  /* Use sticky instead of fixed so the panel remains in-flow and the reviews column sits to its right */
+  .rating-panel.fixed-left {
+    position: sticky;
+    top: 110px; /* clear header area used elsewhere */
+    width: 100%;
+    z-index: 50;
+  }
+}
+
+.review-list-column { flex: 1; }
+.reviews-column { display: flex; flex-direction: column; gap: 12px; }
+
+@media (max-width: 880px) {
+  .rating-review-layout { flex-direction: column; }
+  .rating-panel { width: 100%; }
+}

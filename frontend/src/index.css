@@ -1,0 +1,30 @@
+:root{
+  --amazon-navy: #131921;
+  --amazon-orange: #ff9900;
+  --amazon-bg: #f6f7f8;
+  --page-max: 1100px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  color: #111;
+}
+
+html,body,#root{
+  height:100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #ffffff 0%, var(--amazon-bg) 100%);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1 { font-weight: 700; }
+
+button {
+  font-family: inherit;
+}
+
+/* small helper to keep layout consistent */
+.container { max-width: var(--page-max); margin: 0 auto; }
