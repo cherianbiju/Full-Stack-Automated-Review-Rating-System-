@@ -1,7 +1,7 @@
-// src/api/reviewApi.ts
+
 
 export interface ReviewResponse {
-  review: string;
+  text: string;
   predicted_rating: number;
   message: string;
   error?: string;
@@ -17,7 +17,7 @@ export const predictReview = async (reviewText: string): Promise<ReviewResponse>
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ review: reviewText }),
+      body: JSON.stringify({ text: reviewText }),
     });
 
     if (!response.ok) {
@@ -25,11 +25,27 @@ export const predictReview = async (reviewText: string): Promise<ReviewResponse>
     }
 
     const data = await response.json();
-    return data as ReviewResponse;
+
+    // Backend returns { rating: number } on success, or { error: string } on failure.
+    if (data && typeof data.rating === "number") {
+      return {
+        text: reviewText,
+        predicted_rating: data.rating,
+        message: "Prediction successful",
+      } as ReviewResponse;
+    }
+
+    // Fallback: return structured error info to the UI
+    return {
+      text: reviewText,
+      predicted_rating: 0,
+      message: data?.error || "Unexpected response from server",
+      error: data?.error ? String(data.error) : undefined,
+    } as ReviewResponse;
   } catch (error) {
     console.error("API error:", error);
     return {
-      review: reviewText,
+      text: reviewText,
       predicted_rating: 0,
       message: "Failed to analyze review.",
       error: String(error),

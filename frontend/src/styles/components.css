@@ -9,7 +9,7 @@
 .page-title {
   text-align: left;
   color: #131921;
-  font-size: 1.6rem;
+  font-size: 1.8rem;
   margin: 0 0 18px 6px;
   font-weight: 700;
 }
@@ -25,9 +25,44 @@
 .section-title {
   margin: 0 0 12px 0;
   color: #131921;
-  font-size: 1.1rem;
-  font-weight: 600;
+  font-size: 1.5rem;
+  font-weight: 800;
 }
+
+/* Right-column specific: make 'Customers Say' larger but not bold */
+.reviews-column > .section-title {
+  font-size: 1.6rem;
+  font-weight: 400;
+}
+
+/* FAQ / collapsible answer like Amazon */
+.faq-section { margin: 8px 0 14px 0; }
+.faq-question {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: transparent;
+  border: none;
+  padding: 8px 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0d6efd;
+  cursor: pointer;
+}
+.faq-question:focus { outline: 2px solid rgba(0,0,0,0.08); }
+.faq-answer {
+  padding: 10px 12px;
+  margin-top: 8px;
+  background: #ffffff;
+  border: 1px solid #e9e9e9;
+  border-radius: 6px;
+  color: #222;
+  font-size: 0.97rem;
+  line-height: 1.5;
+}
+.faq-caret { margin-left: 12px; transition: transform 180ms ease; }
+.faq-caret.open { transform: rotate(180deg); }
 
 .reviews-column {
   display: flex;
@@ -156,6 +191,8 @@
 
 .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; }
 
+.input-error { color: #d9534f; margin-top: 8px; font-size: 0.95rem; }
+
 /* Layout for rating + reviews */
 .rating-review-layout {
   display: flex;
@@ -164,8 +201,8 @@
 }
 
 .rating-panel {
-  width: 300px;
-  padding: 14px;
+  width: 360px;
+  padding: 18px;
 }
 
 .avg-rating {
@@ -178,12 +215,32 @@
 .avg-out-of { font-size: 0.9rem; color: #666; margin-top: -4px; }
 .avg-stars { color: #ff9900; letter-spacing: 2px; margin-top: 6px; }
 
-.rating-distribution { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
-.bar-row { display: flex; align-items: center; gap: 8px; }
-.bar-label { width: 28px; font-size: 0.9rem; color: #333; }
-.bar-track { flex: 1; height: 10px; background: #f0f0f0; border-radius: 999px; overflow: hidden; }
-.bar-fill { height: 100%; background: #ff9900; border-radius: 999px; }
-.bar-pct { width: 40px; text-align: right; font-size: 0.85rem; color: #444; }
+.customer-reviews-summary { text-align: left; margin: 14px 0 10px 0; }
+.customer-reviews-title { font-size: 1.6rem; font-weight: 600; margin-bottom: 8px; }
+.cr-stars { font-size: 1.3rem; font-weight: 600; color: #0d6efd; }
+.cr-score { font-size: 1.3rem; font-weight: 600; margin-top: 2px; color: #111; }
+.cr-global { font-size: 1rem; color: #0d6efd; margin-top: 6px; }
+
+/* Star icons before average */
+.cr-stars-row { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.cr-star-icons { display: inline-flex; gap: 4px; }
+.cr-star {
+  color: #e9ecef;
+  font-size: 1.6rem;
+  display: inline-block;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* When inline gradient styles are applied we use background-clip:text; fallback color remains the light gray above. */
+.cr-star.filled { color: #ff9900; }
+
+.rating-distribution { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.bar-row { display: flex; align-items: center; gap: 10px; }
+.bar-label { width: 72px; font-size: 1.05rem; font-weight: 600; color: #0d6efd; }
+  .bar-track { flex: 1; height: 16px; background: #f8f8f8; border-radius: 0; overflow: hidden; border: 1px solid rgba(0,0,0,0.12); }
+  .bar-fill { height: 100%; background: #ff9900; border-radius: 0; opacity: 0.98; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12); transition: width 220ms ease; }
+.bar-pct { width: 48px; text-align: right; font-size: 1rem; color: #0d6efd; font-weight: 600; }
 
 .share-wrap { margin-top: 14px; text-align: center; }
 .share-btn {
@@ -199,20 +256,20 @@
 .share-btn.write-review { background: #fff; color: #111; border: 1px solid #111; }
 .share-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(19,25,33,0.07); }
 
-/* Fixed-left behavior for wide screens: pin the rating panel to the viewport left
-   and give the reviews column a left offset so content doesn't sit under it. */
+
 @media (min-width: 900px) {
   /* make left column a fixed width and right column flexible */
   .home-grid {
-    grid-template-columns: 320px 1fr;
+    grid-template-columns: 360px 1fr;
   }
 
-  /* Use sticky instead of fixed so the panel remains in-flow and the reviews column sits to its right */
+
   .rating-panel.fixed-left {
-    position: sticky;
+    position: fixed;
+    left: 0;
     top: 110px; /* clear header area used elsewhere */
-    width: 100%;
-    z-index: 50;
+    width: 360px;
+    z-index: 60;
   }
 }
 
