@@ -4,9 +4,9 @@
   border: 1px solid #e8e8e8;
   border-radius: 8px;
   width: 100%;
-  max-width: 680px;
+  max-width: none;
   margin: 0;
-  padding: 14px;
+  padding: 18px;
   text-align: left;
   box-shadow: 0 6px 18px rgba(19,25,33,0.06);
   transition: transform 220ms ease, box-shadow 220ms ease;
@@ -19,24 +19,28 @@
 
 .review-header {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 8px;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
 }
 
 .reviewer-name {
-  font-weight: 700;
+  font-weight: 600;
   color: #131921;
 }
 
 .stars {
   display: flex;
-  gap: 4px;
+  gap: 6px;
+  margin-top: 6px;
 }
+
+
+.reviewer-name { font-size: 1.15rem; }
 
 .star {
   color: #ddd;
-  font-size: 1.15rem;
+  font-size: 1.25rem;
 }
 
 .star.filled {
@@ -44,7 +48,52 @@
 }
 
 .review-text {
-  font-size: 0.98rem;
+  font-size: 1.08rem;
   color: #333;
-  line-height: 1.45;
+  line-height: 1.6;
 }
+
+/* New styles for extended review card content */
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #f0f0f0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #333;
+}
+
+.review-meta { font-size: 0.85rem; color: #666; margin-top: 2px; }
+.review-title { margin: 8px 0 6px 0; font-size: 1.05rem; font-weight: 600; color: #131921; }
+.review-attrs { display: none; }
+.attr-pill { display: none; }
+
+.review-footer { display: flex; justify-content: flex-start; align-items: center; margin-top: 10px; gap: 12px; }
+.helpful-count { font-size: 0.95rem; color: #444; }
+.review-actions { display: flex; gap: 8px; }
+.helpful-btn {
+  background: #fff; /* white pill */
+  color: #000; /* black text */
+  cursor: pointer;
+  padding: 6px 14px;
+  border-radius: 999px; /* pill */
+  border: 1px solid #e0e0e0; /* subtle border */
+  font-size: 0.95rem;
+}
+.helpful-btn:hover { background: #f6f6f6; }
+.helpful-btn:focus { outline: none; }
+
+.report-btn {
+  background: transparent; /* plain text button */
+  color: #000; /* black text */
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: none;
+  font-size: 0.95rem;
+}
+.report-btn:hover { background: rgba(0,0,0,0.04); }
+.report-btn:focus { outline: none; }
