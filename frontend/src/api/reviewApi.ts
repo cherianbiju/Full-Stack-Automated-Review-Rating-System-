@@ -1,4 +1,4 @@
-// src/api/reviewApi.ts
+
 
 export interface ReviewResponse {
   text: string;

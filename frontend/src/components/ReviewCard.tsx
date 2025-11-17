@@ -4,9 +4,9 @@ import "../styles/review.css";
 interface ReviewCardProps {
   name?: string;
   rating?: number;
-  title?: string; // heading taken from modal input
-  date?: string; // e.g. "Reviewed in India on 11 November 2025"
-  attrs?: string[]; // e.g. ["Colour: Starry Black", "Size: 4GB+128GB", "Verified Purchase"]
+  title?: string; 
+  date?: string; 
+  attrs?: string[]; 
   review: string;
   helpfulCount?: number;
 }
@@ -19,7 +19,7 @@ const ReviewCard: React.FC<ReviewCardProps> = ({
   review,
   helpfulCount = 0,
 }) => {
-  // avatar image (dummy). Use ui-avatars to generate a simple placeholder image.
+ 
   const avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(
     name
   )}&size=64&background=ddd&color=333&rounded=true`;
@@ -31,13 +31,13 @@ const ReviewCard: React.FC<ReviewCardProps> = ({
           <img className="avatar" src={avatarUrl} alt={`${name} avatar`} aria-hidden />
           <div>
             <div className="reviewer-name">{name}</div>
-            {/* display only the date portion (no time). Support strings like 'Reviewed in India on 11 November 2025' or ISO dates */}
+           
             <div className="review-meta">
               {(() => {
                 if (!date) return "";
                 const onIndex = date.indexOf("on ");
                 if (onIndex !== -1) return date.slice(onIndex + 3);
-                // try ISO-ish date
+             
                 const parsed = new Date(date);
                 if (!isNaN(parsed.getTime())) {
                   return parsed.toLocaleDateString(undefined, {

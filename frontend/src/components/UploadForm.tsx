@@ -18,7 +18,7 @@ const UploadForm: React.FC<UploadFormProps> = ({ onAnalyze, lastAnalysis = null,
   const openModal = () => setIsOpen(true);
   const closeModal = () => setIsOpen(false);
 
-  // Read saved reviews from localStorage to compute distribution/average
+  
   const loadSavedReviews = () => {
     try {
       const raw = localStorage.getItem("savedReviews");
@@ -72,7 +72,7 @@ const UploadForm: React.FC<UploadFormProps> = ({ onAnalyze, lastAnalysis = null,
     <>
       <div className="rating-review-layout">
   <aside className="rating-panel analyze-panel fixed-left">
-          {/* Customer reviews summary block (layout requested) */}
+         
           <div className="customer-reviews-summary">
             <div className="customer-reviews-title">Customer reviews</div>
 
