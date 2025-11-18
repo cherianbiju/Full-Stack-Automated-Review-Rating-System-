@@ -132,5 +132,5 @@ Version Control: Git/GitHub
 
 ```
 
-## Data Download Link
+## Dataset Download Link
 [click here](https://drive.google.com/drive/folders/1q9pvmWk_Wxwd7O3pLRGqf7UJ4s0uLXDh?usp=drive_link)
